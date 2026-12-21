@@ -177,6 +177,18 @@
                     "issues": "lessonissues"
                 }
             },
+            "on_success": "ensureimage",
+            "on_error": "ensureimage"
+        },
+        "ensureimage": {
+            "class": "PythonScript",
+            "config": {
+                "script": "ensureimage.py",
+                "params": {
+                    "input": "lessonjson",
+                    "fallback": "Japan"
+                }
+            },
             "on_success": "savejson",
             "on_error": "savejson"
         },

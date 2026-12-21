@@ -24,7 +24,7 @@ from lib.log.logger import Logger, OK, WARNING
 #  - output (str) : clé du contexte où écrire la leçon corrigée (texte JSON compact).
 #  - report (str, facultatif) : clé du contexte où écrire le compte rendu (opérations appliquées / ignorées).
 #Échec du bloc si la réponse de l'audit n'est pas un tableau JSON.
-PROTECTED = {"schema_version", "theme.uid", "theme.level", "theme.image", "theme.image_credit", "theme.image_licence", "grammar.uid"}
+PROTECTED = {"schema_version", "theme.uid", "theme.level", "theme.image", "theme.image_credit", "theme.image_licence", "theme.image_query", "grammar.uid"}
 OPS = ("replace", "add", "remove")
 _TOKEN_RE = re.compile(r"\.?([A-Za-z_][A-Za-z0-9_]*)|\[(\d+|-)\]")
 _ESCAPE_RE = re.compile(r'\\(.)', re.DOTALL)

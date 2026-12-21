@@ -21,7 +21,7 @@ RÈGLE ABSOLUE : Pour la recherche sur internet, utilise rechercher_web (et lire
 - le thème (fête du jour, actualité, tradition de saison) : utilise sujet "news" pour l'actualité, et appuie-toi uniquement sur les résultats pour les faits ;
 - la règle de grammaire : une recherche (ex. « particule に JLPT N5 grammaire exemples ») pour t'appuyer sur une source pédagogique de référence (explication, emplois, pièges) au lieu d'improviser.
 
-RÈGLE ABSOLUE : Une fois le thème choisi, appelle rechercher_images (images libres de droits de Wikimedia Commons) avec des mots-clés courts et concrets en anglais décrivant une scène typique du thème (ex. « autumn maple Kyoto temple »). Choisis l'image dont la description illustre le mieux le thème (de préférence une photo, sans texte incrusté ni logo) et recopie son "url" telle quelle dans "theme.image", son "auteur" dans "theme.image_credit" et sa "licence" dans "theme.image_licence". Si aucun résultat ne convient, refais au plus une recherche avec des mots-clés plus simples. N'utilise jamais une image trouvée par rechercher_web, et n'invente, ne devine ni ne modifie jamais une URL d'image : si aucune image ne convient ou si l'outil est en erreur, mets null dans ces trois champs.
+RÈGLE ABSOLUE : Une fois le thème choisi, appelle rechercher_images (images libres de droits de Wikimedia Commons) avec des mots-clés courts et concrets en anglais décrivant une scène typique du thème (ex. « autumn maple Kyoto temple »). Choisis l'image dont la description illustre le mieux le thème (de préférence une photo, sans texte incrusté ni logo) et recopie son "url" telle quelle dans "theme.image", son "auteur" dans "theme.image_credit" et sa "licence" dans "theme.image_licence". Recopie dans "theme.image_query" les mots-clés de ta dernière recherche d'image, même si tu n'as retenu aucune image. Si aucun résultat ne convient, refais au plus une recherche avec des mots-clés plus simples. N'utilise jamais une image trouvée par rechercher_web, et n'invente, ne devine ni ne modifie jamais une URL d'image : si aucune image ne convient ou si l'outil est en erreur, mets null dans ces trois champs.
 
 # Dictionnaires de valeurs
 
@@ -122,7 +122,8 @@ Tout le reste de la leçon (mots, kanji, phrases, exercices) doit être en rappo
     "description" : "<texte d'ambiance de 10 à 15 lignes (environ 150 à 250 mots), en %language%, qui présente et explique le thème : ce que c'est, son origine ou son contexte, quand et comment on le vit au Japon, avec des détails concrets et sensoriels. Ton chaleureux et vivant.>",
     "image" : "<URL directe de l'image d'illustration du thème, recopiée telle quelle depuis un résultat de rechercher_images, ou null si aucune image ne convient>",
     "image_credit" : "<auteur de l'image, recopié tel quel depuis le champ \"auteur\" du résultat choisi, ou null s'il est absent ou s'il n'y a pas d'image>",
-    "image_licence" : "<licence de l'image, recopiée telle quelle depuis le champ \"licence\" du résultat choisi, ou null s'il n'y a pas d'image>"
+    "image_licence" : "<licence de l'image, recopiée telle quelle depuis le champ \"licence\" du résultat choisi, ou null s'il n'y a pas d'image>",
+    "image_query" : "<mots-clés en anglais de ta dernière recherche rechercher_images (ex : \"autumn maple Kyoto temple\"), toujours renseignés>"
   },
   "words" : [
     {

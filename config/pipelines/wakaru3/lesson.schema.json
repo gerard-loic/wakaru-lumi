@@ -19,7 +19,8 @@
         "description": { "$ref": "#/$defs/texte", "description": "Texte de présentation du thème." },
         "image": { "type": ["string", "null"], "minLength": 1, "description": "Image illustrant le thème (URL ou référence), null si aucune." },
         "image_credit": { "type": ["string", "null"], "minLength": 1, "description": "Auteur de l'image à créditer, null si aucune image ou auteur inconnu." },
-        "image_licence": { "type": ["string", "null"], "minLength": 1, "description": "Licence de l'image (ex. CC BY-SA 4.0, Public domain), null si aucune image." }
+        "image_licence": { "type": ["string", "null"], "minLength": 1, "description": "Licence de l'image (ex. CC BY-SA 4.0, Public domain), null si aucune image." },
+        "image_query": { "type": ["string", "null"], "minLength": 1, "description": "Mots-clés en anglais de la recherche d'image, réutilisés par le pipeline si aucune image n'est retenue (retiré avant l'envoi à Wakaru)." }
       }
     },
     "words": {
