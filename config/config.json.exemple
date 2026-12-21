@@ -115,6 +115,37 @@
             "attachments": {
                 "enabled": false
             }
+        },
+        "wakaru-story" : {
+            "llm" : {
+                "system_prompt_file": "config/systemprompt-wakaru-story.md",
+                "connector": "LiteLLM",
+                "memory_messages": 0,
+                "empty_llm_response_max_retry": 3,
+                "followup_questions": {
+                    "enabled": false,
+                    "count": 1
+                },
+                "filters": {
+                },
+                "LiteLLM": {
+                    "model": "openai/anthropic-claude-sonnet-5.5",
+                    "api_base": "https://inference.do-ai.run/v1",
+                    "api_key": "**************"
+                }
+            },
+            "languages" : [
+                "fr"
+            ],
+            "mcp" : {
+                "max_tool_iterations": 1,
+                "tools_enabled": []
+            },
+            "connectors": {
+            },
+            "attachments": {
+                "enabled": false
+            }
         }
     },
 

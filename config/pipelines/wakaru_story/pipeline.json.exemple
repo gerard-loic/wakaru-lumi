@@ -1,0 +1,137 @@
+{
+    "name": "Wakaru - creation d'une histoire",
+    "services": {
+        "wakaru": {
+            "login": "**********************",
+            "password": "**********************"
+        }
+    },
+    "trigger": [
+        {
+            "class": "Api",
+            "config": {}
+        },
+        {
+            "class": "Cli",
+            "config": {}
+        }
+    ],
+    "blocks": {
+        "_root": {
+            "class": "PythonScript",
+            "config": {
+                "script": "preload.py",
+                "params": {
+                    "service": "wakaru",
+                    "words_limit": 3000,
+                    "stories_limit": 30,
+                    "words": "knownwords",
+                    "words_data": "knownwordsdata",
+                    "stories": "knownstories",
+                    "theme_type": "themetype",
+                    "theme_types": [
+                        "une scène de la vie quotidienne à la maison (repas, matin, soirée en famille)",
+                        "une sortie entre amis (restaurant, promenade, visite)",
+                        "une fête, une tradition ou un événement de saison au Japon",
+                        "une petite surprise ou un imprévu qui finit bien",
+                        "un repas ou un plat préparé, offert ou partagé",
+                        "une visite d'un lieu (sanctuaire, ville, magasin, parc)",
+                        "un souvenir raconté par le narrateur (私)",
+                        "un cadeau ou une attention pour quelqu'un"
+                    ]
+                }
+            },
+            "on_success": "generate",
+            "on_error": "exit(0)"
+        },
+        "generate": {
+            "class": "Agent",
+            "config": {
+                "profile": "wakaru-story",
+                "prompt": "Écris une nouvelle histoire.\n\nType de thème imposé (si le vocabulaire le permet) : {themetype}\n\nHistoires déjà écrites (les plus récentes d'abord, titre : résumé) :\n{knownstories}\n\nVocabulaire disponible (les seuls mots autorisés, écriture(lecture) : traduction) :\n{knownwords}",
+                "output": "storytxt"
+            },
+            "on_success": "check",
+            "on_error": "exit(0)"
+        },
+        "check": {
+            "class": "PythonScript",
+            "config": {
+                "script": "checkstory.py",
+                "params": {
+                    "input": "storytxt",
+                    "words_data": "knownwordsdata",
+                    "output": "storyjson",
+                    "issues": "storyissues",
+                    "min_sentences": 5,
+                    "max_sentences": 12
+                }
+            },
+            "on_success": "savejson",
+            "on_error": "fix"
+        },
+        "fix": {
+            "class": "Agent",
+            "config": {
+                "profile": "wakaru-story",
+                "prompt": "L'histoire ci-dessous a été rejetée par la vérification automatique. Corrige-la en gardant le même thème, et renvoie l'objet JSON complet corrigé. Remplace chaque mot hors vocabulaire par un mot de la liste, ou réécris la phrase autrement.\n\nHistoire à corriger :\n{storytxt}\n\nProblèmes détectés :\n{storyissues}\n\nVocabulaire disponible (les seuls mots autorisés, écriture(lecture) : traduction) :\n{knownwords}",
+                "output": "storytxt"
+            },
+            "on_success": "recheck",
+            "on_error": "exit(0)"
+        },
+        "recheck": {
+            "class": "PythonScript",
+            "config": {
+                "script": "checkstory.py",
+                "params": {
+                    "input": "storytxt",
+                    "words_data": "knownwordsdata",
+                    "output": "storyjson",
+                    "issues": "storyissues",
+                    "min_sentences": 5,
+                    "max_sentences": 12
+                }
+            },
+            "on_success": "savejson",
+            "on_error": "exit(0)"
+        },
+        "savejson": {
+            "class": "DataViewFile",
+            "config": {
+                "input": "storyjson",
+                "format": "json",
+                "filename": "story_{run.datetime}.json",
+                "output": "storyfile"
+            },
+            "on_success": "storejson",
+            "on_error": "sendtowakaru"
+        },
+        "storejson": {
+            "class": "FileWriter",
+            "config": {
+                "source": "{storyfile}",
+                "destination": "storage/wakaru_story/",
+                "overwrite": false,
+                "output": "storystored"
+            },
+            "on_success": "sendtowakaru",
+            "on_error": "sendtowakaru"
+        },
+        "sendtowakaru": {
+            "class": "ServiceMethod",
+            "config": {
+                "service": "wakaru",
+                "method": "call",
+                "params": {
+                    "method": "POST",
+                    "endpoint": "stories",
+                    "input": "storyjson",
+                    "output": "storycreated"
+                }
+            },
+            "on_success": "exit(1)",
+            "on_error": "exit(0)"
+        }
+    }
+}
